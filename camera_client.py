@@ -188,10 +188,10 @@ class CameraClient():
             frame_state['size'] = fragment['size']
             frame_state['buffer'] = bytearray()
             frame_state['expected_frag'] = 0
-            frame_state['start_time'] = time.time()
+            frame_state['start_time'] = time.monotonic()
 
         if frame_state['start_time'] is not None:
-            if time.time() - frame_state['start_time'] > self.FRAME_TIMEOUT:
+            if time.monotonic() - frame_state['start_time'] > self.FRAME_TIMEOUT:
                 frame_state['buffer'] = bytearray()
                 frame_state['expected_frag'] = 0
                 frame_state['start_time'] = None
@@ -331,7 +331,7 @@ class CameraClient():
 
                 except socket.timeout:
                     if self.current_frame['start_time'] is not None:
-                        if time.time() - self.current_frame['start_time'] > self.FRAME_TIMEOUT:
+                        if time.monotonic() - self.current_frame['start_time'] > self.FRAME_TIMEOUT:
                             self.current_frame['buffer'] = bytearray()
                             self.current_frame['expected_frag'] = 0
                             self.current_frame['start_time'] = None
