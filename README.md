@@ -49,7 +49,7 @@ The frame recorder utility lowers the LED PWM setting from 100 to 65 to reduce a
 - Clone https://github.com/mcmhsieh/iTiMO-Y37-frame-recorder.git or download a copy of the repository
 - Install Python 3.11
 - Create a virtual environment and activate it
-- Install Python Poetry and use it to install the dependencies specified in [poetry.lock](poetry.lock)
+- Install Python Poetry 1.8.3 and use it to install the dependencies specified in [poetry.lock](poetry.lock)
 - Power on the Dental Camera device and set the LED brightness to the dimmest setting
 - Connect to the Dental Camera device's WiFi ("iTiMO-*xxxxxx*")
   - Optionally set the WiFi connection as a private connection
